@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mega Voice Training Team</title>
+  <style>
+    /* RESET */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #0A1A3C;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* NAVIGATION BAR */
+    nav {
+      background: rgba(10,26,60,0.9);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 15px rgba(0,0,0,0.2);
+    }
+
+    .logo img {
+      height: 55px;
+      width: auto;
+    }
+
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-menu li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: color 0.3s ease;
+    }
+
+    .nav-menu li a:hover {
+      color: #d4af37;
+    }
+
+    .btn-book {
+      background: #d4af37;
+      color: #0A1A3C;
+      padding: 0.6rem 1.4rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-book:hover {
+      background: #e6c25a;
+      transform: translateY(-2px);
+    }
+
+    /* Mobile Toggle */
+    .mobile-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .mobile-toggle span {
+      display: block;
+      width: 25px;
+      height: 3px;
+      background: #fff;
+      border-radius: 2px;
+    }
+
+    @media (max-width: 768px) {
+      .nav-menu {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        flex-direction: column;
+        background: rgba(10,26,60,0.95);
+        width: 100%;
+        height: calc(100vh - 70px);
+        padding-top: 2rem;
+        align-items: center;
+        gap: 1.5rem;
+        transition: left 0.3s ease;
+      }
+
+      .nav-menu.active {
+        left: 0;
+      }
+
+      .mobile-toggle {
+        display: flex;
+      }
+    }
+
+    /* HERO SECTION */
+    .hero-section {
+      position: relative;
+      background: linear-gradient(135deg, #0A1A3C 0%, #1a2f5c 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 80px 20px 60px;
+      overflow: hidden;
+    }
+
+    /* Animated background particles */
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 50%, rgba(212,175,55,0.1) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 80%, rgba(212,175,55,0.08) 0%, transparent 50%);
+      animation: pulse 8s ease-in-out infinite;
+      z-index: 1;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    /* Floating sound waves */
+    .sound-wave {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border: 2px solid rgba(212,175,55,0.2);
+      border-radius: 50%;
+      animation: ripple 6s infinite ease-out;
+    }
+
+    .sound-wave:nth-child(2) {
+      animation-delay: 2s;
+    }
+
+    .sound-wave:nth-child(3) {
+      animation-delay: 4s;
+    }
+
+    @keyframes ripple {
+      0% {
+        transform: scale(0.5);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(2.5);
+        opacity: 0;
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1100px;
+      text-align: center;
+    }
+
+    .hero-headline {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #fff 0%, #d4af37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeInUp 1s ease-out;
+      line-height: 1.2;
+    }
+
+    .hero-subheadline {
+      font-size: 1.3rem;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 1rem;
+      animation: fadeInUp 1s ease-out 0.2s both;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .trust-indicators {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin-bottom: 3rem;
+      animation: fadeInUp 1s ease-out 0.4s both;
+      flex-wrap: wrap;
+    }
+
+    .indicator {
+      text-align: center;
+    }
+
+    .indicator-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #d4af37;
+      display: block;
+    }
+
+    .indicator-label {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.7);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .video-card {
+      width: 100%;
+      max-width: 900px;
+      background: rgba(0,0,0,0.4);
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      margin: 0 auto 2rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      border: 1px solid rgba(212,175,55,0.2);
+      backdrop-filter: blur(10px);
+      animation: fadeInUp 1s ease-out 0.6s both;
+    }
+
+    iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: none;
+    }
+
+    .cta-container {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      animation: fadeInUp 1s ease-out 0.8s both;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #d4af37 0%, #f0c654 100%);
+      color: #0A1A3C;
+      padding: 1rem 3rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 25px rgba(212,175,55,0.3);
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(212,175,55,0.4);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #fff;
+      padding: 1rem 3rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      border: 2px solid rgba(255,255,255,0.3);
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: #d4af37;
+    }
+
+    /* PROGRAMS SECTION */
+    .programs-section {
+      padding: 100px 5%;
+      background: #0d1f42;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #fff 0%, #d4af37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 4rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .program-card {
+      background: rgba(255,255,255,0.05);
+      border-radius: 16px;
+      padding: 2.5rem;
+      border: 1px solid rgba(212,175,55,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .program-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(212,175,55,0.2);
+      border-color: #d4af37;
+    }
+
+    .program-icon {
+      width: 100%;
+      margin-bottom: 0;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    .program-icon img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      transition: transform 0.3s ease;
+    }
+
+    .program-card:hover .program-icon img {
+      transform: scale(1.05);
+    }
+
+    .program-title {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: #d4af37;
+    }
+
+    .program-description {
+      color: rgba(255,255,255,0.8);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .program-features {
+      list-style: none;
+      margin-bottom: 2rem;
+    }
+
+    .program-features li {
+      padding: 0.5rem 0;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .program-features li:before {
+      content: "✓ ";
+      color: #d4af37;
+      font-weight: bold;
+      margin-right: 0.5rem;
+    }
+
+    /* COACHES SECTION */
+    .coaches-section {
+      padding: 100px 5%;
+      background: linear-gradient(135deg, #0A1A3C 0%, #1a2f5c 100%);
+    }
+
+    .coaches-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .coach-card {
+      background: rgba(255,255,255,0.05);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(212,175,55,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .coach-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(212,175,55,0.2);
+    }
+
+    .coach-image {
+      width: 100%;
+      height: 300px;
+      background: linear-gradient(135deg, rgba(212,175,55,0.3) 0%, rgba(10,26,60,0.8) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+    }
+
+    .coach-info {
+      padding: 2rem;
+    }
+
+    .coach-name {
+      font-size: 1.5rem;
+      color: #d4af37;
+      margin-bottom: 0.5rem;
+    }
+
+    .coach-specialty {
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+
+    .coach-bio {
+      color: rgba(255,255,255,0.8);
+      line-height: 1.6;
+    }
+
+    /* SUCCESS STORIES SECTION */
+    .success-section {
+      padding: 100px 5%;
+      background: #0d1f42;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .testimonial-card {
+      background: rgba(255,255,255,0.05);
+      border-radius: 16px;
+      padding: 2.5rem;
+      border: 1px solid rgba(212,175,55,0.2);
+      position: relative;
+    }
+
+    .quote-icon {
+      font-size: 3rem;
+      color: rgba(212,175,55,0.3);
+      position: absolute;
+      top: 1rem;
+      left: 1.5rem;
+    }
+
+    .testimonial-text {
+      color: rgba(255,255,255,0.8);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testimonial-author {
+      color: #d4af37;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .testimonial-role {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.9rem;
+    }
+
+    /* CONTACT SECTION */
+    .contact-section {
+      padding: 100px 5%;
+      background: linear-gradient(135deg, #0A1A3C 0%, #1a2f5c 100%);
+    }
+
+    .contact-container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.05);
+      border-radius: 20px;
+      padding: 3rem;
+      border: 1px solid rgba(212,175,55,0.2);
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group label {
+      color: rgba(255,255,255,0.9);
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      padding: 1rem;
+      border-radius: 8px;
+      border: 1px solid rgba(212,175,55,0.3);
+      background: rgba(255,255,255,0.05);
+      color: #fff;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #d4af37;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .form-group textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, #d4af37 0%, #f0c654 100%);
+      color: #0A1A3C;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(212,175,55,0.3);
+    }
+
+    /* FOOTER */
+    footer {
+      background: #050d1f;
+      padding: 3rem 5%;
+      text-align: center;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: #d4af37;
+    }
+
+    .copyright {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.9rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero-headline {
+        font-size: 2.5rem;
+      }
+      .hero-subheadline {
+        font-size: 1.1rem;
+      }
+      .trust-indicators {
+        gap: 2rem;
+      }
+      .indicator-number {
+        font-size: 2rem;
+      }
+      .btn-primary, .btn-secondary {
+        padding: 0.9rem 2rem;
+        font-size: 1rem;
+      }
+      .sound-wave {
+        width: 200px;
+        height: 200px;
+      }
+      .section-title {
+        font-size: 2rem;
+      }
+      .programs-grid,
+      .coaches-grid,
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-section {
+        padding: 70px 15px 40px;
+      }
+      .hero-headline {
+        font-size: 2rem;
+      }
+      .hero-subheadline {
+        font-size: 1rem;
+      }
+      .trust-indicators {
+        gap: 1.5rem;
+      }
+      .cta-container {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn-primary, .btn-secondary {
+        width: 100%;
+      }
+      .contact-container {
+        padding: 2rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="logo">
+      <img src="l.png" alt="Mega Voice Logo">
+    </div>
+
+    <div class="mobile-toggle" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#coaches">Coaches</a></li>
+      <li><a href="#success">Success Stories</a></li>
+      <li><a href="#resources">Resources</a></li>
+      <li><a href="#contact" class="btn-book">Book Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero-section">
+    <!-- Animated sound waves -->
+    <div class="sound-wave"></div>
+    <div class="sound-wave"></div>
+    <div class="sound-wave"></div>
+
+    <div class="hero-content">
+      <!-- Headline -->
+      <h1 class="hero-headline">Transform Your Voice,<br>Transform Your Life</h1>
+      
+      <!-- Subheadline -->
+      <p class="hero-subheadline">
+        Master vocal techniques used by professionals. From beginners to advanced performers, 
+        unlock your true vocal potential with expert coaching.
+      </p>
+
+      <!-- Trust Indicators -->
+      <div class="trust-indicators">
+        <div class="indicator">
+          <span class="indicator-number">500+</span>
+          <span class="indicator-label">Students Trained</span>
+        </div>
+        <div class="indicator">
+          <span class="indicator-number">10+</span>
+          <span class="indicator-label">Years Experience</span>
+        </div>
+        <div class="indicator">
+          <span class="indicator-number">95%</span>
+          <span class="indicator-label">Success Rate</span>
+        </div>
+      </div>
+
+      <!-- Video Card -->
+      <div class="video-card">
+        <!-- YOUTUBE VIDEO - Replace with your actual before/after video -->
+        <iframe
+          src="https://www.youtube.com/embed/Qa_4c9zrxf0?autoplay=1&mute=1&rel=0&loop=1&playlist=Qa_4c9zrxf0"
+          title="Voice Training Demonstration"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <!-- Call to Action Buttons -->
+      <div class="cta-container">
+        <a href="#contact" class="btn-primary">Start Your Journey</a>
+        <a href="#programs" class="btn-secondary">Explore Programs</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS SECTION -->
+  <section id="programs" class="programs-section">
+    <h2 class="section-title">Our Training Programs</h2>
+    <p class="section-subtitle">Tailored programs designed to meet you wherever you are in your vocal journey</p>
+    
+    <div class="programs-grid">
+      <div class="program-card">
+        <div class="program-icon">
+          <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=400&h=300&fit=crop" alt="Beginner Foundations" style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin-bottom: 1rem;">
+        </div>
+        <h3 class="program-title">Beginner Foundations</h3>
+        <p class="program-description">Perfect for those starting their vocal journey. Learn proper breathing, posture, and basic vocal techniques.</p>
+        <ul class="program-features">
+          <li>Breath control mastery</li>
+          <li>Vocal warm-ups & exercises</li>
+          <li>Pitch accuracy training</li>
+          <li>Basic music theory</li>
+        </ul>
+        <a href="#contact" class="btn-secondary">Learn More</a>
+      </div>
+
+      <div class="program-card">
+        <div class="program-icon">
+          <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400&h=300&fit=crop" alt="Intermediate Performance" style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin-bottom: 1rem;">
+        </div>
+        <h3 class="program-title">Intermediate Performance</h3>
+        <p class="program-description">Take your skills to the next level with advanced techniques and performance coaching.</p>
+        <ul class="program-features">
+          <li>Advanced vocal techniques</li>
+          <li>Stage presence & confidence</li>
+          <li>Repertoire development</li>
+          <li>Recording studio practice</li>
+        </ul>
+        <a href="#contact" class="btn-secondary">Learn More</a>
+      </div>
+
+      <div class="program-card">
+        <div class="program-icon">
+          <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=400&h=300&fit=crop" alt="Professional Mastery" style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin-bottom: 1rem;">
+        </div>
+        <h3 class="program-title">Professional Mastery</h3>
+        <p class="program-description">For serious performers ready to reach professional standards and industry excellence.</p>
+        <ul class="program-features">
+          <li>Industry-standard techniques</li>
+          <li>Personal brand development</li>
+          <li>Professional networking</li>
+          <li>Career guidance & support</li>
+        </ul>
+        <a href="#contact" class="btn-secondary">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+<!-- COACHES SECTION -->
+<section id="coaches" class="coaches-section">
+  <h2 class="section-title">Meet Our Expert Coaches</h2>
+  <p class="section-subtitle">
+    Learn from industry professionals with decades of combined experience
+  </p>
+
+  <div class="coaches-container">
+    <!-- CARD 1 -->
+    <div class="coach-card">
+      <img src="solomon.jpg" alt="David Johnson" class="coach-image" />
+      <div class="coach-info">
+        <h3 class="coach-name">Focus Solomon</h3>
+        <p class="coach-specialty">Global Vocal Coach | Gospel Artist | Composer | Author | Music Director</p>
+        <p class="coach-bio">
+          Founder of Mega Voice Training Team (MV2T), United Virtual Choir, and FUCEPT.
+Composer of 100+ songs | Author of 10+ music books including Comprehensive Music Theory Series
+Empowering Voices. Inspiring Nations. Transforming Generations.
+        </p>
+      </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="coach-card">
+      <img src="love.jpg" alt="Minstrel Loveth" class="coach-image" />
+      <div class="coach-info">
+        <h3 class="coach-name">Minstrel Loveth</h3>
+        <p class="coach-specialty">Voice Trainer | Vocal Coach | Gospel Artist</p>
+        <p class="coach-bio">
+          A gifted voice trainer and gospel artist passionate about raising excellent singers with both skill and spiritual depth.
+          She has trained countless voices across churches and individuals with remarkable results, inspiring generations globally.
+        </p>
+      </div>
+    </div>
+
+    <!-- CARD 3 -->
+
+
+    <!-- CARD 4 (HIDDEN INITIALLY) -->
+    <div class="coach-card hidden-card">
+      <img src="Ruth.jpg" alt="Minstrel Ruth Chinonso" class="coach-image" />
+      <div class="coach-info">
+        <h3 class="coach-name">Minstrel Ruth Chinonso</h3>
+        <p class="coach-specialty">Soprano Singer | Choir Director | Violinist</p>
+        <p class="coach-bio">
+          Passionate about raising voices, empowering youth, and making global impact through music & mentorship.
+          "A Voice of Grace, A Leader of Impact."
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOAD MORE BUTTON -->
+  <button id="loadMoreBtn" class="load-more-btn">Load More</button>
+</section>
+
+<!-- INLINE CSS -->
+<style>
+/* GENERAL SECTION STYLE */
+.coaches-section {
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #042b53, #022244);
+  text-align: center;
+  color: #fff;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #ffd700;
+  margin-bottom: 10px;
+}
+
+.section-subtitle {
+  font-size: 1.1rem;
+  color: #f1f1f1;
+  margin-bottom: 40px;
+}
+
+/* GRID LAYOUT */
+.coaches-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin: 0 auto 30px;
+}
+
+/* COACH CARD */
+.coach-card {
+  background: #ffffff;
+  color: #222;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: left;
+}
+
+.coach-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.35);
+}
+
+.coach-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.coach-info {
+  padding: 15px;
+}
+
+.coach-name {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #0056b3;
+  margin-bottom: 5px;
+}
+
+.coach-specialty {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #007bff;
+  margin-bottom: 10px;
+}
+
+.coach-bio {
+  font-size: 0.9rem;
+  color: #555;
+  line-height: 1.5;
+}
+
+/* HIDDEN CARDS INITIALLY */
+.hidden-card {
+  display: none;
+}
+
+/* LOAD MORE BUTTON */
+.load-more-btn {
+  background: #ffd700;
+  color: #042b53;
+  padding: 12px 30px;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.load-more-btn:hover {
+  background: #e6c200;
+}
+
+/* RESPONSIVENESS */
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 2rem;
+  }
+  .section-subtitle {
+    font-size: 1rem;
+  }
+  .coach-image {
+    height: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  .coach-card {
+    text-align: center;
+  }
+  .coach-image {
+    height: 160px;
+  }
+  .coach-name {
+    font-size: 1.1rem;
+  }
+  .coach-specialty {
+    font-size: 0.9rem;
+  }
+  .coach-bio {
+    font-size: 0.85rem;
+  }
+}
+</style>
+
+<!-- INLINE JS -->
+<script>
+  document.getElementById("loadMoreBtn").addEventListener("click", function () {
+    const hiddenCards = document.querySelectorAll(".hidden-card");
+    hiddenCards.forEach(card => card.style.display = "block");
+    this.style.display = "none"; // Hide button after loading
+  });
+</script>
+
+<style>
+/* Section styling */
+.coaches-section {
+  padding: 70px 20px;
+  background: linear-gradient(135deg, #042b53, #022244);
+  text-align: center;
+  color: #fff;
+}
+
+.section-title {
+  font-size: 2.8rem;
+  margin-bottom: 0.5rem;
+  color: #ffd700;
+}
+
+.section-subtitle {
+  font-size: 1.1rem;
+  color: #e1e1e1;
+  margin-bottom: 3rem;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Coaches container - grid for desktop, horizontal scroll for small screens */
+.coaches-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  overflow-x: auto;
+  padding-bottom: 15px;
+  scroll-snap-type: x mandatory;
+}
+
+.coaches-container::-webkit-scrollbar {
+  height: 8px;
+}
+.coaches-container::-webkit-scrollbar-thumb {
+  background: #ffd700;
+  border-radius: 4px;
+}
+
+/* Coach cards */
+.coach-card {
+  background: #fff;
+  color: #222;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  scroll-snap-align: start;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.coach-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.3);
+}
+
+.coach-image {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.coach-info {
+  padding: 20px;
+}
+
+.coach-name {
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #0056b3;
+}
+
+.coach-specialty {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #007bff;
+  margin-bottom: 10px;
+}
+
+.coach-bio {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.5;
+}
+
+/* Medium screens */
+@media (max-width: 992px) {
+  .section-title {
+    font-size: 2.4rem;
+  }
+  .coach-image {
+    height: 220px;
+  }
+}
+
+/* Small screens: switch to horizontal scroll */
+@media (max-width: 768px) {
+  .coaches-container {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding-bottom: 15px;
+  }
+
+  .coach-card {
+    flex: 0 0 80%;
+    max-width: 300px;
+    min-width: 260px;
+  }
+
+  .coach-image {
+    height: 200px;
+  }
+}
+
+/* Extra small screens */
+@media (max-width: 480px) {
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .section-subtitle {
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+  }
+
+  .coach-card {
+    flex: 0 0 85%;
+    max-width: 280px;
+  }
+
+  .coach-image {
+    height: 180px;
+  }
+
+  .coach-name {
+    font-size: 1.1rem;
+  }
+
+  .coach-specialty {
+    font-size: 0.9rem;
+  }
+
+  .coach-bio {
+    font-size: 0.85rem;
+  }
+}
+</style>
+
+
+  <!-- SUCCESS STORIES SECTION -->
+<section id="success" class="success-section">
+  <h2 class="section-title">Success Stories</h2>
+  <p class="section-subtitle">
+    Hear from students who transformed their voices and careers
+  </p>
+
+  <div class="testimonials-grid">
+
+    <!-- Visible Cards -->
+    <div class="testimonial-card">
+      <img src="Akinbo.jpg" alt="Akinbo Favour Ayomide" class="testimonial-photo">
+      <div class="quote-icon">“</div>
+      <p class="testimonial-text">
+        Mega Voice Training helped me hone my singing skills and develop them. I'm now a more confident singer. Kudos to Mega Voice Training Team.
+      </p>
+      <p class="testimonial-author">Akinbo Favour Ayomide</p>
+      <p class="testimonial-role">Beginner Program Graduate</p>
+    </div>
+
+    <div class="testimonial-card">
+      <img src="aUwalogho Marvelous.jpg" alt="JUwalogho Marvelous" class="testimonial-photo">
+      <div class="quote-icon">“</div>
+      <p class="testimonial-text">
+        Mega Voice Training Team helped me discover my voice range, maintain my key in singing, and stay consistent. I'm truly grateful for all the training. God bless you!
+      </p>
+      <p class="testimonial-author">JUwalogho Marvelous</p>
+      <p class="testimonial-role">Professional Singer</p>
+    </div>
+
+    <div class="testimonial-card">
+      <img src="banjo.jpg" alt="Banjo Goodness Opemipo" class="testimonial-photo">
+      <div class="quote-icon">“</div>
+      <p class="testimonial-text">
+        The Mega Voice Training Team transformed my singing journey. Their guidance helped me discover my unique voice, sharpen my skills, and understand my voice type like never before. I now sing with confidence and daily inspiration.
+      </p>
+      <p class="testimonial-author">Banjo Goodness Opemipo</p>
+      <p class="testimonial-role">Advanced Program Student</p>
+    </div>
+
+    <!-- Hidden Testimonials -->
+    
+  </div>
+
+  <!-- SEE MORE BUTTON -->
+  <div class="see-more-container">
+    <button id="see-more-btn" class="see-more-btn">See More</button>
+  </div>
+</section>
+
+<!-- INLINE CSS -->
+<style>
+/* Section Styling */
+.success-section {
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #042b53, #022244);
+  color: #fff;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #ffd700;
+  margin-bottom: 10px;
+}
+
+.section-subtitle {
+  font-size: 1.1rem;
+  color: #e2e2e2;
+  margin-bottom: 40px;
+}
+
+/* Testimonials Grid */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Testimonial Cards */
+.testimonial-card {
+  background: #ffffff;
+  color: #222;
+  padding: 25px 20px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* Photo */
+.testimonial-photo {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 15px;
+  border: 3px solid #ffd700;
+}
+
+/* Quote Icon */
+.quote-icon {
+  font-size: 2.5rem;
+  color: #ff6f61;
+  margin-bottom: 15px;
+}
+
+/* Text */
+.testimonial-text {
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 15px;
+  color: #444;
+}
+
+/* Author Info */
+.testimonial-author {
+  font-weight: bold;
+  font-size: 1.05rem;
+  margin-bottom: 3px;
+  color: #0056b3;
+}
+
+.testimonial-role {
+  font-size: 0.9rem;
+  color: #777;
+}
+
+/* Hidden Testimonials */
+.hidden-testimonial {
+  display: none;
+}
+
+/* See More Button */
+.see-more-container {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.see-more-btn {
+  background-color: #ffd700;
+  color: #042b53;
+  border: none;
+  padding: 12px 28px;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.see-more-btn:hover {
+  background-color: #e6c200;
+  transform: scale(1.05);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 2rem;
+  }
+  .section-subtitle {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .testimonial-card {
+    padding: 20px 15px;
+  }
+  .testimonial-photo {
+    width: 75px;
+    height: 75px;
+  }
+  .quote-icon {
+    font-size: 2rem;
+  }
+  .testimonial-text {
+    font-size: 0.9rem;
+  }
+}
+</style>
+
+<!-- INLINE JS -->
+<script>
+  document.getElementById('see-more-btn').addEventListener('click', function() {
+    document.querySelectorAll('.hidden-testimonial').forEach(function(item) {
+      item.style.display = 'block';
+      item.style.animation = 'fadeIn 0.6s ease forwards';
+    });
+    this.style.display = 'none';
+  });
+
+  // Fade-in Animation
+  const style = document.createElement('style');
+  style.innerHTML = `
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  `;
+  document.head.appendChild(style);
+</script>
+
+
+<!-- SUPPORTED BY SECTION -->
+<section id="supported-by" style="padding:40px 20px; text-align:center; background:#f9f9f9;">
+  <h2 style="font-size:2rem; margin-bottom:20px; color:#333;">Supported By</h2>
+  
+  <div style="
+        display:flex; 
+        justify-content:center; 
+        align-items:center;
+    ">
+      <img src="suppor.jpg" alt="Supporting Organization" 
+           style="max-width:200px; width:100%; height:auto;">
+  </div>
+</section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="contact-section">
+  <h2 class="section-title">Start Your Journey Today</h2>
+  <p class="section-subtitle">Book a free consultation and discover your vocal potential</p>
+  
+  <div class="contact-container">
+    <form 
+      class="contact-form"
+      action="https://formspree.io/f/xeorzjqq" 
+      method="POST"
+    >
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone">
+      </div>
+
+      <div class="form-group">
+        <label for="program">Interested Program</label>
+        <select id="program" name="program" required>
+          <option value="">Select a program</option>
+          <option value="beginner">Beginner Foundations</option>
+          <option value="intermediate">Intermediate Performance</option>
+          <option value="professional">Professional Mastery</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Tell us about your goals</label>
+        <textarea id="message" name="message"></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">Book Free Consultation</button>
+    </form>
+  </div>
+</section>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-links">
+        <a href="#programs">Programs</a>
+        <a href="#coaches">Coaches</a>
+        <a href="#success">Success Stories</a>
+        <a href="#contact">Contact</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+      <p class="copyright">© 2025 Mega Voice Training Team. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const navMenu = document.getElementById('navMenu');
+      navMenu.classList.toggle('active');
+    }
+
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('navMenu').classList.remove('active');
+      });
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Form submission handling
+    document.querySelector('.contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Thank you for your interest! We will contact you within 24 hours.');
+      this.reset();
+    });
+
+    // Add scroll animation for elements
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    // Observe all cards
+    document.querySelectorAll('.program-card, .coach-card, .testimonial-card').forEach(card => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(30px)';
+      card.style.transition = 'all 0.6s ease-out';
+      observer.observe(card);
+    });
+  </script>
+</body>
+</html>

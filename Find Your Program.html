@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Your Program - Mega Voice Training</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        /* Navigation */
+        header {
+            background: linear-gradient(to right, #0a3d62, #1e4d6b);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo {
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            z-index: 1001;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+            z-index: 1001;
+        }
+
+        .menu-toggle span {
+            width: 28px;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        .cta-button {
+            background: #f4d03f;
+            color: #0a3d62;
+            padding: 12px 28px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #f5d860;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1565c0 0%, #0a3d62 100%);
+            padding: 100px 40px 120px;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .hero-left {
+            flex: 1;
+        }
+
+        .hero-left h1 {
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            line-height: 1.2;
+        }
+
+        .hero-left p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn-yellow {
+            background: #f4d03f;
+            color: #0a3d62;
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-yellow:hover {
+            background: #f5d860;
+        }
+
+        .btn-white {
+            background: white;
+            color: #0a3d62;
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-white:hover {
+            background: #f0f0f0;
+        }
+
+        .filter-box {
+            background: white;
+            border-radius: 16px;
+            padding: 28px 32px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            min-width: 380px;
+        }
+
+        .filter-header {
+            color: #0a3d62;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .filter-btn {
+            background: white;
+            color: #1565c0;
+            padding: 10px 24px;
+            border-radius: 24px;
+            border: 2px solid #1565c0;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover {
+            background: #1565c0;
+            color: white;
+        }
+
+        .filter-btn.active {
+            background: #1565c0;
+            color: white;
+        }
+
+        /* Programs Section */
+        .programs-section {
+            background: #f8f9fa;
+            padding: 80px 40px;
+        }
+
+        .programs-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 42px;
+            font-weight: 700;
+            color: #0a3d62;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 60px;
+            text-align: center;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .program-card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 5px solid #1565c0;
+        }
+
+        .program-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .program-card.yellow-border {
+            border-top-color: #f4d03f;
+        }
+
+        .program-level {
+            display: inline-block;
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .program-card.yellow-border .program-level {
+            background: #fff9e6;
+            color: #f4d03f;
+        }
+
+        .program-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0a3d62;
+            margin-bottom: 16px;
+        }
+
+        .program-description {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .program-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .program-features li {
+            padding: 10px 0;
+            color: #333;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .program-features li:before {
+            content: "✓";
+            color: #1565c0;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .program-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .program-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0a3d62;
+        }
+
+        .program-btn {
+            background: #1565c0;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .program-btn:hover {
+            background: #0d47a1;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            background: #0a3d62;
+            padding: 80px 40px;
+            color: white;
+        }
+
+        .testimonials-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonials-title {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .testimonial-text {
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .testimonial-role {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        /* CTA Section */
+        .final-cta {
+            background: linear-gradient(135deg, #1565c0 0%, #0a3d62 100%);
+            padding: 80px 40px;
+            text-align: center;
+            color: white;
+        }
+
+        .final-cta h2 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .final-cta p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .final-cta-btn {
+            background: #f4d03f;
+            color: #0a3d62;
+            padding: 20px 48px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 18px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .final-cta-btn:hover {
+            transform: translateY(-4px);
+        }
+
+        /* Footer */
+        footer {
+            background: #0a2540;
+            padding: 40px;
+            text-align: center;
+            color: white;
+        }
+
+        footer p {
+            opacity: 0.7;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            nav {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                background: linear-gradient(to bottom, #0a3d62, #1e4d6b);
+                flex-direction: column;
+                width: 250px;
+                padding: 30px 20px;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+                transition: right 0.4s ease;
+                z-index: 1000;
+                gap: 20px;
+                height: calc(100vh - 70px);
+            }
+
+            nav.active {
+                right: 0;
+            }
+
+            nav a {
+                width: 100%;
+                text-align: left;
+                padding: 10px 0;
+            }
+
+            nav .cta-button {
+                text-align: center;
+                margin-top: 10px;
+            }
+
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-left h1 {
+                font-size: 36px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn-yellow, .btn-white {
+                width: 100%;
+            }
+
+            .filter-box {
+                min-width: auto;
+                width: 100%;
+            }
+
+            .programs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .final-cta h2 {
+                font-size: 32px;
+            }
+
+            .program-footer {
+                flex-direction: column;
+            }
+
+            .program-btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 20px;
+            }
+
+            .hero {
+                padding: 60px 20px;
+            }
+
+            .hero-left h1 {
+                font-size: 28px;
+            }
+
+            .hero-left p {
+                font-size: 16px;
+            }
+
+            .programs-section,
+            .testimonials-section,
+            .final-cta {
+                padding: 60px 20px;
+            }
+
+            .program-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <div class="logo">MEGA VOICE TRAINING TEAM</div>
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav id="navLinks">
+            <a href="#programs">Programs</a>
+            <a href="#coaches">Coaches</a>
+            <a href="#stories">Success Stories</a>
+            <a href="#resources">Resources</a>
+            <a href="#contact" class="cta-button">Book Free Consultation</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-left">
+                <h1>Find Your Program</h1>
+                <p>From foundational skills to elite performance, choose a track that matches your goals. Blue = training depth, Yellow = momentum.</p>
+                <div class="hero-buttons">
+                    <button class="btn-yellow">Take 2-min Quiz</button>
+                    <button class="btn-white">Talk to a Coach</button>
+                </div>
+            </div>
+            
+            <div class="filter-box">
+                <div class="filter-header">Quick Filters:</div>
+                <div class="filter-buttons">
+                    <button class="filter-btn">Beginner</button>
+                    <button class="filter-btn">Intermediate</button>
+                    <button class="filter-btn">Advanced</button>
+                    <button class="filter-btn">Professional</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section class="programs-section">
+        <div class="programs-container">
+            <h2 class="section-title">Our Training Programs</h2>
+            <p class="section-subtitle">Whether you're just starting out or refining your professional craft, we have a program designed for your journey.</p>
+            
+            <div class="programs-grid">
+                <!-- Beginner Program -->
+                <div class="program-card">
+                    <span class="program-level">Beginner</span>
+                    <h3 class="program-title">Foundations</h3>
+                    <p class="program-description">Build a solid vocal foundation with breath control, pitch accuracy, and basic technique.</p>
+                    <ul class="program-features">
+                        <li>8 weeks of structured lessons</li>
+                        <li>Breath control fundamentals</li>
+                        <li>Pitch and tone development</li>
+                        <li>Basic music theory</li>
+                        <li>Performance confidence basics</li>
+                    </ul>
+                    <div class="program-footer">
+                        <span class="program-price">$599</span>
+                        <button class="program-btn">Start Now</button>
+                    </div>
+                </div>
+
+                <!-- Intermediate Program -->
+                <div class="program-card yellow-border">
+                    <span class="program-level">Intermediate</span>
+                    <h3 class="program-title">Performance Plus</h3>
+                    <p class="program-description">Elevate your skills with advanced technique, repertoire building, and stage presence.</p>
+                    <ul class="program-features">
+                        <li>12 weeks intensive training</li>
+                        <li>Advanced vocal techniques</li>
+                        <li>Stage performance coaching</li>
+                        <li>Repertoire development</li>
+                        <li>Recording studio sessions</li>
+                    </ul>
+                    <div class="program-footer">
+                        <span class="program-price">$899</span>
+                        <button class="program-btn">Start Now</button>
+                    </div>
+                </div>
+
+                <!-- Advanced Program -->
+                <div class="program-card">
+                    <span class="program-level">Advanced</span>
+                    <h3 class="program-title">Artist Development</h3>
+                    <p class="program-description">Master-level training for serious vocalists pursuing professional careers.</p>
+                    <ul class="program-features">
+                        <li>16 weeks comprehensive program</li>
+                        <li>Elite vocal mastery</li>
+                        <li>Industry preparation</li>
+                        <li>Personal brand development</li>
+                        <li>Professional showcase</li>
+                    </ul>
+                    <div class="program-footer">
+                        <span class="program-price">$1,299</span>
+                        <button class="program-btn">Start Now</button>
+                    </div>
+                </div>
+
+                <!-- Professional Program -->
+                <div class="program-card yellow-border">
+                    <span class="program-level">Professional</span>
+                    <h3 class="program-title">Elite Masterclass</h3>
+                    <p class="program-description">Exclusive one-on-one coaching for established performers and recording artists.</p>
+                    <ul class="program-features">
+                        <li>Custom duration & schedule</li>
+                        <li>Private coaching sessions</li>
+                        <li>Career strategy consulting</li>
+                        <li>Industry connections</li>
+                        <li>Ongoing mentorship</li>
+                    </ul>
+                    <div class="program-footer">
+                        <span class="program-price">Custom</span>
+                        <button class="program-btn">Contact Us</button>
+                    </div>
+                </div>
+
+                <!-- Group Classes -->
+                <div class="program-card">
+                    <span class="program-level">All Levels</span>
+                    <h3 class="program-title">Group Classes</h3>
+                    <p class="program-description">Learn alongside peers in a supportive, collaborative environment.</p>
+                    <ul class="program-features">
+                        <li>Weekly 90-minute sessions</li>
+                        <li>Small group sizes (6-8)</li>
+                        <li>Ensemble singing practice</li>
+                        <li>Peer feedback & support</li>
+                        <li>Monthly performances</li>
+                    </ul>
+                    <div class="program-footer">
+                        <span class="program-price">$199/mo</span>
+                        <button class="program-btn">Join Class</button>
+                    </div>
+                </div>
+
+                <!-- Online Program -->
+                <div class="program-card yellow-border">
+                    <span class="program-level">Flexible</span>
+                    <h3 class="program-title">Online Academy</h3>
+                    <p class="program-description">Self-paced learning with video lessons, exercises, and virtual coaching.</p>
+                    <ul class="program-features">
+                        <li>100+ video lessons</li>
+                        <li>Practice tracks & exercises</li>
+                        <li>Monthly live Q&A sessions</li>
+                        <li>Community forum access</li>
+                        <li>Lifetime access</li>
+                    </ul>
+                    <div class="program-footer">
+                        <span class="program-price">$49/mo</span>
+                        <button class="program-btn">Get Started</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="testimonials-container">
+            <h2 class="testimonials-title">What Our Students Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The Foundations program completely transformed my voice. I went from being too shy to sing in front of anyone to performing at local venues with confidence!"</p>
+                    <div class="testimonial-author">Jessica Martinez</div>
+                    <div class="testimonial-role">Foundations Graduate</div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Performance Plus gave me the tools and confidence to audition for professional roles. Within 6 months, I landed my first paid gig!"</p>
+                    <div class="testimonial-author">Michael Thompson</div>
+                    <div class="testimonial-role">Performance Plus Graduate</div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The Elite Masterclass is worth every penny. The personalized coaching and industry insights have been invaluable to my career growth."</p>
+                    <div class="testimonial-author">Sophia Chen</div>
+                    <div class="testimonial-role">Professional Artist</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <h2>Ready to Transform Your Voice?</h2>
+        <p>Join thousands of students who have discovered their true vocal potential.</p>
+        <button class="final-cta-btn">Book Your Free Consultation</button>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Mega Voice Training Team. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function() {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        document.addEventListener('click', function(event) {
+            if (!menuToggle.contains(event.target) && !navLinks.contains(event.target)) {
+                navLinks.classList.remove('active');
+            }
+        });
+
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>

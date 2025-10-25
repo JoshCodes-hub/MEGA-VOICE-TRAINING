@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Free Consultation - Mega Voice Training Team</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-slate-900 text-white px-4 sm:px-6 py-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center justify-between">
+                <div class="text-lg sm:text-xl font-bold">MEGA VOICE TRAINING TEAM</div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="lg:hidden text-white focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path id="menuIcon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        <path id="closeIcon" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center gap-8 text-sm sm:text-base">
+                    <a href="#" class="hover:text-yellow-400 transition">Programs</a>
+                    <a href="#" class="hover:text-yellow-400 transition">Coaches</a>
+                    <a href="#" class="hover:text-yellow-400 transition">Success Stories</a>
+                    <a href="#" class="hover:text-yellow-400 transition">Resources</a>
+                    <button class="bg-yellow-400 text-slate-900 px-6 py-2 rounded-lg font-semibold hover:bg-yellow-300 transition">
+                        Book Free Consultation
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden lg:hidden mt-4 pb-4">
+                <div class="flex flex-col gap-4">
+                    <a href="#" class="hover:text-yellow-400 transition py-2">Programs</a>
+                    <a href="#" class="hover:text-yellow-400 transition py-2">Coaches</a>
+                    <a href="#" class="hover:text-yellow-400 transition py-2">Success Stories</a>
+                    <a href="#" class="hover:text-yellow-400 transition py-2">Resources</a>
+                    <button class="bg-yellow-400 text-slate-900 px-6 py-2 rounded-lg font-semibold hover:bg-yellow-300 transition text-sm w-full">
+                        Book Free Consultation
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Form -->
+    <section class="bg-gradient-to-br from-blue-600 via-blue-700 to-blue-900 text-white px-4 sm:px-6 py-8 sm:py-12 lg:py-16">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <!-- Left Content -->
+            <div>
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6">Book Your Free Consultation</h1>
+                <p class="text-lg sm:text-xl mb-6 sm:mb-8 text-blue-100">
+                    20-minute session to assess goals, vocal range, and training fit. Blue for clarity, yellow for momentum—let's plan your path.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                    <div>
+                        <h3 class="font-semibold text-base sm:text-lg mb-2">Personalized assessment</h3>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-base sm:text-lg mb-2">Flexible scheduling</h3>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-base sm:text-lg mb-2">Singer & speaker friendly</h3>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-base sm:text-lg mb-2">Action plan takeaway</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Form -->
+            <div class="bg-white text-gray-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
+                <h2 class="text-xl sm:text-2xl font-bold mb-4 sm:mb-6">Quick Intake</h2>
+                <form id="intakeForm">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <label class="block text-sm font-medium mb-2 text-gray-600">Full Name</label>
+                            <input type="text" placeholder="Your name" class="w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2 text-gray-600">Email</label>
+                            <input type="email" placeholder="you@email.com" class="w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium mb-3 text-gray-600">Focus Area</label>
+                        <div class="flex flex-wrap gap-2 sm:gap-3">
+                            <button type="button" class="focus-btn px-4 sm:px-6 py-2 rounded-full border-2 border-blue-500 text-blue-600 hover:bg-blue-50 transition text-sm sm:text-base">
+                                Singing
+                            </button>
+                            <button type="button" class="focus-btn px-4 sm:px-6 py-2 rounded-full border-2 border-blue-500 text-blue-600 hover:bg-blue-50 transition text-sm sm:text-base">
+                                Public Speaking
+                            </button>
+                            <button type="button" class="focus-btn px-4 sm:px-6 py-2 rounded-full border-2 border-blue-500 text-blue-600 hover:bg-blue-50 transition text-sm sm:text-base">
+                                Podcast/Content
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium mb-3 text-gray-600">Experience Level</label>
+                        <div class="flex flex-wrap gap-2 sm:gap-3">
+                            <button type="button" class="level-btn px-4 sm:px-6 py-2 rounded-full border-2 border-blue-500 text-blue-600 hover:bg-blue-50 transition text-sm sm:text-base">
+                                Beginner
+                            </button>
+                            <button type="button" class="level-btn px-4 sm:px-6 py-2 rounded-full border-2 border-blue-500 text-blue-600 hover:bg-blue-50 transition text-sm sm:text-base">
+                                Intermediate
+                            </button>
+                            <button type="button" class="level-btn px-4 sm:px-6 py-2 rounded-full border-2 border-blue-500 text-blue-600 hover:bg-blue-50 transition text-sm sm:text-base">
+                                Advanced
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2 text-gray-600">Goals</label>
+                        <textarea placeholder="Tell us what you want to achieve" rows="3" class="w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base"></textarea>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="px-4 sm:px-6 py-8 sm:py-12 lg:py-16">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-4 gap-6 lg:gap-8">
+            <!-- Left Sidebar -->
+            <div class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 lg:col-span-1">
+                <div class="space-y-4 mb-6 sm:mb-8">
+                    <div class="flex items-center gap-4">
+                        <div class="w-8 h-8 sm:w-10 sm:h-10 bg-yellow-400 text-slate-900 rounded-full flex items-center justify-center font-bold text-sm sm:text-base">1</div>
+                        <span class="font-semibold text-sm sm:text-base">Your Details</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-8 h-8 sm:w-10 sm:h-10 bg-yellow-400 text-slate-900 rounded-full flex items-center justify-center font-bold text-sm sm:text-base">2</div>
+                        <span class="font-semibold text-sm sm:text-base">Pick a Time</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-8 h-8 sm:w-10 sm:h-10 bg-slate-700 text-gray-400 rounded-full flex items-center justify-center font-bold text-sm sm:text-base">3</div>
+                        <span class="text-gray-400 text-sm sm:text-base">Confirmation</span>
+                    </div>
+                </div>
+                <div class="bg-yellow-400 text-slate-900 rounded-xl p-4">
+                    <p class="font-semibold text-sm sm:text-base">Free consults are 20 minutes on Zoom. No obligation.</p>
+                </div>
+            </div>
+
+            <!-- Right Calendar Section -->
+            <div class="lg:col-span-3">
+                <div class="bg-white rounded-2xl p-4 sm:p-6 lg:p-8 shadow-lg">
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 sm:mb-8 gap-4">
+                        <h2 class="text-2xl sm:text-3xl font-bold">2. Pick a Time</h2>
+                        <span class="text-xs sm:text-sm text-gray-500">Yellow slots indicate availability</span>
+                    </div>
+
+                    <div class="mb-6 sm:mb-8">
+                        <h3 class="text-lg sm:text-xl font-semibold mb-4">October 2025</h3>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 sm:gap-4">
+                            <!-- Monday -->
+                            <div>
+                                <div class="text-center font-semibold mb-3 text-sm sm:text-base">Mon</div>
+                                <button class="w-full bg-yellow-400 text-slate-900 py-2 rounded-lg font-semibold hover:bg-yellow-300 transition mb-2 text-xs sm:text-sm">09:30</button>
+                                <button class="w-full bg-yellow-400 text-slate-900 py-2 rounded-lg font-semibold hover:bg-yellow-300 transition text-xs sm:text-sm">15:00</button>
+                            </div>
+                            <!-- Tuesday -->
+                            <div>
+                                <div class="text-center font-semibold mb-3 text-sm sm:text-base">Tue</div>
+                                <button class="w-full bg-yellow-400 text-slate-900 py-2 rounded-lg font-semibold hover:bg-yellow-300 transition mb-2 text-xs sm:text-sm">11:00</button>
+                                <button class="w-full bg-yellow-400 text-slate-900 py-2 rounded-lg font-semibold hover:bg-yellow-300 transition text-xs sm:text-sm">17:30</button>
+                            </div>
+                            <!-- Wednesday -->
+                            <div>
+                                <div class="text-center font-semibold mb-3 text-sm sm:text-base">Wed</div>
+                                <button class="w-full bg-yellow-400 text-slate-900 py-2 rounded-lg font-semibold hover:bg-yellow-300 transition text-xs sm:text-sm">10:00</button>
+                            </div>
+                            <!-- Thursday -->
+                            <div>
+                                <div class="text-center font-semibold mb-3 text-sm sm:text-base">Thu</div>
+                                <button class="w-full bg-yellow-400 text-slate-900 py-2 rounded-lg font-semibold hover:bg-yellow-300 transition mb-2 text-xs sm:text-sm">12:30</button>
+                                <button class="w-full bg-yellow-400 text-slate-900 py-2 rounded-lg font-semibold hover:bg-yellow-300 transition text-xs sm:text-sm">18:00</button>
+                            </div>
+                            <!-- Friday -->
+                            <div>
+                                <div class="text-center font-semibold mb-3 text-sm sm:text-base">Fri</div>
+                                <button class="w-full bg-yellow-400 text-slate-900 py-2 rounded-lg font-semibold hover:bg-yellow-300 transition text-xs sm:text-sm">14:00</button>
+                            </div>
+                            <!-- Saturday -->
+                            <div>
+                                <div class="text-center font-semibold mb-3 text-sm sm:text-base">Sat</div>
+                                <button class="w-full bg-yellow-400 text-slate-900 py-2 rounded-lg font-semibold hover:bg-yellow-300 transition mb-2 text-xs sm:text-sm">09:00</button>
+                                <button class="w-full bg-yellow-400 text-slate-900 py-2 rounded-lg font-semibold hover:bg-yellow-300 transition text-xs sm:text-sm">13:30</button>
+                            </div>
+                            <!-- Sunday -->
+                            <div>
+                                <div class="text-center font-semibold mb-3 text-sm sm:text-base">Sun</div>
+                                <div class="w-full bg-gray-200 text-gray-400 py-2 rounded-lg font-semibold text-center text-xs sm:text-sm">—</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Section -->
+                    <div class="bg-slate-900 text-white rounded-xl p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div class="flex-1">
+                            <p class="text-xs sm:text-sm text-gray-300">Coach: First available • Duration: 20 min • Zoom link on confirmation</p>
+                        </div>
+                        <div class="flex gap-3 sm:gap-4 w-full sm:w-auto">
+                            <button class="flex-1 sm:flex-none bg-white text-slate-900 px-4 sm:px-6 py-2 rounded-lg font-semibold hover:bg-gray-100 transition text-sm sm:text-base">Back</button>
+                            <button class="flex-1 sm:flex-none bg-yellow-400 text-slate-900 px-4 sm:px-6 py-2 rounded-lg font-semibold hover:bg-yellow-300 transition text-sm sm:text-base whitespace-nowrap">Confirm Booking</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+        const closeIcon = document.getElementById('closeIcon');
+
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+            menuIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        });
+
+        // Toggle button selection for focus area and experience level
+        const focusButtons = document.querySelectorAll('.focus-btn');
+        const levelButtons = document.querySelectorAll('.level-btn');
+
+        focusButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                focusButtons.forEach(b => {
+                    b.classList.remove('bg-blue-500', 'text-white');
+                    b.classList.add('text-blue-600');
+                });
+                this.classList.add('bg-blue-500', 'text-white');
+                this.classList.remove('text-blue-600');
+            });
+        });
+
+        levelButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                levelButtons.forEach(b => {
+                    b.classList.remove('bg-blue-500', 'text-white');
+                    b.classList.add('text-blue-600');
+                });
+                this.classList.add('bg-blue-500', 'text-white');
+                this.classList.remove('text-blue-600');
+            });
+        });
+
+        // Time slot selection
+        const timeSlots = document.querySelectorAll('button[class*="bg-yellow-400"]');
+        let selectedSlot = null;
+
+        timeSlots.forEach(slot => {
+            slot.addEventListener('click', function() {
+                if (selectedSlot) {
+                    selectedSlot.classList.remove('ring-4', 'ring-blue-500');
+                }
+                this.classList.add('ring-4', 'ring-blue-500');
+                selectedSlot = this;
+            });
+        });
+    </script>
+</body>
+</html>

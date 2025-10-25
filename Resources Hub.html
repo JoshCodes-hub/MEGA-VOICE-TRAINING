@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources Hub - Mega Voice Training Team</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-slate-900 text-white px-4 sm:px-6 py-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center justify-between">
+                <div class="text-lg sm:text-xl font-bold">MEGA VOICE TRAINING TEAM</div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="lg:hidden text-white focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path id="menuIcon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        <path id="closeIcon" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center gap-8 text-sm sm:text-base">
+                    <a href="#" class="hover:text-yellow-400 transition">Programs</a>
+                    <a href="#" class="hover:text-yellow-400 transition">Coaches</a>
+                    <a href="#" class="hover:text-yellow-400 transition">Success Stories</a>
+                    <a href="#" class="hover:text-yellow-400 transition">Resources</a>
+                    <button class="bg-yellow-400 text-slate-900 px-6 py-2 rounded-lg font-semibold hover:bg-yellow-300 transition">
+                        Book Free Consultation
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden lg:hidden mt-4 pb-4">
+                <div class="flex flex-col gap-4">
+                    <a href="#" class="hover:text-yellow-400 transition py-2">Programs</a>
+                    <a href="#" class="hover:text-yellow-400 transition py-2">Coaches</a>
+                    <a href="#" class="hover:text-yellow-400 transition py-2">Success Stories</a>
+                    <a href="#" class="hover:text-yellow-400 transition py-2">Resources</a>
+                    <button class="bg-yellow-400 text-slate-900 px-6 py-2 rounded-lg font-semibold hover:bg-yellow-300 transition text-sm w-full">
+                        Book Free Consultation
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-blue-600 via-blue-700 to-slate-900 text-white px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <!-- Left Content -->
+            <div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">Resources Hub</h1>
+                <p class="text-lg sm:text-xl mb-8 text-blue-100">
+                    Premium warmups, checklists, and guides to fast-track your training. Blue/teal coaches guide and yellow for clarity and energy.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <button class="bg-yellow-400 text-slate-900 px-8 py-3 rounded-lg font-semibold hover:bg-yellow-300 transition text-lg">
+                        Get Starter Kit
+                    </button>
+                    <button class="bg-white text-slate-900 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition text-lg">
+                        See All Guides
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Video Placeholder -->
+            <div class="bg-white rounded-2xl p-8 shadow-2xl">
+                <div class="bg-gray-200 rounded-xl aspect-video flex items-center justify-center mb-4">
+                    <p class="text-gray-500 font-semibold">Featured tutorial video (placeholder)</p>
+                </div>
+                <p class="text-gray-600 text-sm text-center">Coach tips, practice timers, printable PDFs</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section class="bg-yellow-400 px-4 sm:px-6 py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto">
+            <!-- Search Bar -->
+            <div class="mb-8">
+                <input type="text" placeholder="Search resources" class="w-full max-w-md px-6 py-4 rounded-full border-2 border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-lg">
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap gap-3 mb-8">
+                <button class="filter-btn bg-blue-600 text-white px-6 py-2 rounded-full font-semibold hover:bg-blue-700 transition">
+                    Warmups
+                </button>
+                <button class="filter-btn bg-white text-slate-900 px-6 py-2 rounded-full font-semibold hover:bg-gray-100 transition">
+                    Checklists
+                </button>
+                <button class="filter-btn bg-white text-slate-900 px-6 py-2 rounded-full font-semibold hover:bg-gray-100 transition">
+                    Articles
+                </button>
+                <button class="filter-btn bg-white text-slate-900 px-6 py-2 rounded-full font-semibold hover:bg-gray-100 transition">
+                    Audio
+                </button>
+            </div>
+
+            <!-- Resource Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg">
+                    <h3 class="text-xl font-bold mb-2">Daily Warmup Pack</h3>
+                    <p class="text-sm text-gray-500 mb-4">MP3 + PDF • 10 min</p>
+                    <p class="text-gray-700 mb-6">Five focused tracks to prime breath and resonance.</p>
+                    <div class="flex gap-3">
+                        <button class="bg-blue-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-700 transition">
+                            Download
+                        </button>
+                        <button class="text-blue-600 font-semibold hover:underline">
+                            Preview
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg">
+                    <h3 class="text-xl font-bold mb-2">Stage Confidence Checklist</h3>
+                    <p class="text-sm text-gray-500 mb-4">PDF • 1 page</p>
+                    <p class="text-gray-700 mb-6">Reduce nerves, increase presence with a pre-show ritual.</p>
+                    <div class="flex gap-3">
+                        <button class="bg-blue-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-700 transition">
+                            Get PDF
+                        </button>
+                        <button class="text-blue-600 font-semibold hover:underline">
+                            Preview
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg">
+                    <h3 class="text-xl font-bold mb-2">Microphone Technique 101</h3>
+                    <p class="text-sm text-gray-500 mb-4">Article • 5 min</p>
+                    <p class="text-gray-700 mb-6">Capture your best sound in studio and on stage.</p>
+                    <div class="flex gap-3">
+                        <button class="bg-blue-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-700 transition">
+                            Read
+                        </button>
+                        <button class="text-blue-600 font-semibold hover:underline">
+                            Save
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg">
+                    <h3 class="text-xl font-bold mb-2">Vocal Range Tracker</h3>
+                    <p class="text-sm text-gray-500 mb-4">Sheet + Template</p>
+                    <p class="text-gray-700 mb-6">Log your progress: notes, stamina, and agility scores.</p>
+                    <div class="flex gap-3">
+                        <button class="bg-blue-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-700 transition">
+                            Use Template
+                        </button>
+                        <button class="text-blue-600 font-semibold hover:underline">
+                            Preview
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg">
+                    <h3 class="text-xl font-bold mb-2">Breath Support Drills</h3>
+                    <p class="text-sm text-gray-500 mb-4">MP3 • 8 min</p>
+                    <p class="text-gray-700 mb-6">Train diaphragmatic support and steady airflow.</p>
+                    <div class="flex gap-3">
+                        <button class="bg-blue-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-700 transition">
+                            Listen
+                        </button>
+                        <button class="text-blue-600 font-semibold hover:underline">
+                            Download
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg">
+                    <h3 class="text-xl font-bold mb-2">Speaking Pace Guide</h3>
+                    <p class="text-sm text-gray-500 mb-4">Article • 4 min</p>
+                    <p class="text-gray-700 mb-6">Find the cadence that keeps audiences engaged.</p>
+                    <div class="flex gap-3">
+                        <button class="bg-blue-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-700 transition">
+                            Read
+                        </button>
+                        <button class="text-blue-600 font-semibold hover:underline">
+                            Save
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bundles Section -->
+    <section class="bg-slate-900 text-white px-4 sm:px-6 py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Bundle 1 -->
+                <div class="bg-white text-slate-900 rounded-2xl p-8 flex items-center justify-between gap-6">
+                    <div class="flex-1">
+                        <span class="bg-yellow-400 text-slate-900 px-3 py-1 rounded-full text-xs font-bold uppercase mb-3 inline-block">New</span>
+                        <h3 class="text-2xl font-bold mb-2">Audition Prep Bundle</h3>
+                        <p class="text-gray-600">Checklists, warmups, and a 20-min walkthrough</p>
+                    </div>
+                    <button class="bg-yellow-400 text-slate-900 px-8 py-3 rounded-lg font-semibold hover:bg-yellow-300 transition whitespace-nowrap">
+                        Get Bundle
+                    </button>
+                </div>
+
+                <!-- Bundle 2 -->
+                <div class="bg-white text-slate-900 rounded-2xl p-8 flex items-center justify-between gap-6">
+                    <div class="flex-1">
+                        <span class="bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-bold uppercase mb-3 inline-block">Coach Pick</span>
+                        <h3 class="text-2xl font-bold mb-2">Podcast Voice Starter</h3>
+                        <p class="text-gray-600">De-essing, tone, and endurance drills</p>
+                    </div>
+                    <button class="bg-yellow-400 text-slate-900 px-8 py-3 rounded-lg font-semibold hover:bg-yellow-300 transition whitespace-nowrap">
+                        See What's Inside
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="bg-gradient-to-r from-blue-600 to-blue-800 text-white px-4 sm:px-6 py-12 sm:py-16">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl sm:text-4xl font-bold mb-4">Free weekly drills, tips, and templates</h2>
+            <p class="text-lg sm:text-xl mb-8 text-blue-100">Join 10,000+ performers leveling up with blue/yellow boosts in your inbox.</p>
+            <div class="max-w-xl mx-auto">
+                <input type="email" placeholder="Your email" class="w-full px-6 py-4 rounded-lg mb-4 focus:outline-none focus:ring-2 focus:ring-yellow-400 text-slate-900 text-lg">
+                <button class="w-full bg-yellow-400 text-slate-900 px-8 py-4 rounded-lg font-bold text-lg hover:bg-yellow-300 transition">
+                    Subscribe
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+        const closeIcon = document.getElementById('closeIcon');
+
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+            menuIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        });
+
+        // Filter buttons
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-blue-600', 'text-white');
+                    b.classList.add('bg-white', 'text-slate-900');
+                });
+                this.classList.add('bg-blue-600', 'text-white');
+                this.classList.remove('bg-white', 'text-slate-900');
+            });
+        });
+    </script>
+</body>
+</html>

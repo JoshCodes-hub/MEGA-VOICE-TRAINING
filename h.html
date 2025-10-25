@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyVoice - Smart Lecture Recording</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            padding: 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .welcome-screen {
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .welcome-screen h1 {
+            color: #4facfe;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+        }
+
+        .welcome-screen p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(79, 172, 254, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #666;
+            border: 2px solid #e1e5e9;
+        }
+
+        .btn-secondary:hover {
+            background: #e9ecef;
+        }
+
+        .dashboard {
+            display: none;
+            padding: 20px;
+        }
+
+        .greeting {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .greeting h2 {
+            color: #4facfe;
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+
+        .greeting p {
+            color: #666;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .action-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .action-card .icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .record-button {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+            border: none;
+            color: white;
+            font-size: 1.5em;
+            cursor: pointer;
+            margin: 20px auto;
+            display: block;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+        }
+
+        .record-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 107, 107, 0.4);
+        }
+
+        .record-button.recording {
+            background: linear-gradient(135deg, #ff4757 0%, #ff3838 100%);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .recording-screen {
+            display: none;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .waveform {
+            width: 100%;
+            height: 100px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .wave-bar {
+            width: 4px;
+            background: #4facfe;
+            margin: 0 2px;
+            border-radius: 2px;
+            transition: height 0.1s ease;
+        }
+
+        .recording-info {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .timer {
+            font-size: 2em;
+            font-weight: bold;
+            color: #4facfe;
+            margin-bottom: 10px;
+        }
+
+        .recordings-list {
+            display: none;
+        }
+
+        .recording-item {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .recording-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .recording-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .recording-meta {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .player-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .control-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: #4facfe;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            background: #3498db;
+            transform: scale(1.1);
+        }
+
+        .settings-screen {
+            display: none;
+            padding: 20px;
+        }
+
+        .setting-item {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 400px;
+            background: white;
+            padding: 15px;
+            border-radius: 20px 20px 0 0;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1);
+            display: none;
+            justify-content: space-around;
+        }
+
+        .nav-item {
+            background: none;
+            border: none;
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #666;
+        }
+
+        .nav-item.active {
+            background: #4facfe;
+            color: white;
+        }
+
+        .summary-content {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .summary-content h3 {
+            color: #4facfe;
+            margin-bottom: 15px;
+        }
+
+        .summary-content p {
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .keywords {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .keyword {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #4facfe;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #4caf50;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            display: none;
+        }
+
+        .error {
+            background: #f44336;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                max-width: 100%;
+                border-radius: 0;
+            }
+            
+            .bottom-nav {
+                width: 100%;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div id="welcomeScreen" class="welcome-screen">
+            <h1>📚 StudyVoice</h1>
+            <p>Your AI-powered lecture recording companion</p>
+            
+            <div class="input-group">
+                <label for="userName">What's your name?</label>
+                <input type="text" id="userName" placeholder="Enter your name" maxlength="50">
+            </div>
+            
+            <button class="btn btn-primary" onclick="registerUser()">Get Started</button>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard" class="dashboard">
+            <div class="greeting">
+                <h2 id="greetingText">Welcome back!</h2>
+                <p id="greetingSubtext">Ready to record your next lecture?</p>
+            </div>
+
+            <div class="quick-actions">
+                <div class="action-card" onclick="startRecording()">
+                    <div class="icon">🎤</div>
+                    <div>New Recording</div>
+                </div>
+                <div class="action-card" onclick="showRecordings()">
+                    <div class="icon">📝</div>
+                    <div>My Recordings</div>
+                </div>
+                <div class="action-card" onclick="showSettings()">
+                    <div class="icon">⚙️</div>
+                    <div>Settings</div>
+                </div>
+                <div class="action-card" onclick="showHelp()">
+                    <div class="icon">💡</div>
+                    <div>Help</div>
+                </div>
+            </div>
+
+            <button class="record-button" onclick="startRecording()">
+                🎤 RECORD
+            </button>
+        </div>
+
+        <!-- Recording Screen -->
+        <div id="recordingScreen" class="recording-screen">
+            <h2>Recording Lecture</h2>
+            
+            <div class="recording-info">
+                <div class="timer" id="recordingTimer">00:00</div>
+                <p>Lecture Recording in Progress</p>
+            </div>
+
+            <div class="waveform" id="waveform">
+                <!-- Wave bars will be generated here -->
+            </div>
+
+            <div class="player-controls">
+                <button class="control-btn" onclick="pauseRecording()">⏸️</button>
+                <button class="control-btn" onclick="stopRecording()">⏹️</button>
+            </div>
+
+            <div class="input-group">
+                <label for="lectureTitle">Lecture Title (Optional)</label>
+                <input type="text" id="lectureTitle" placeholder="e.g., Physics 101 - Newton's Laws">
+            </div>
+
+            <div class="input-group">
+                <label for="lectureSubject">Subject</label>
+                <select id="lectureSubject">
+                    <option value="">Select Subject</option>
+                    <option value="physics">Physics</option>
+                    <option value="mathematics">Mathematics</option>
+                    <option value="chemistry">Chemistry</option>
+                    <option value="biology">Biology</option>
+                    <option value="computer-science">Computer Science</option>
+                    <option value="history">History</option>
+                    <option value="literature">Literature</option>
+                    <option value="psychology">Psychology</option>
+                    <option value="economics">Economics</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Recordings List -->
+        <div id="recordingsList" class="recordings-list">
+            <h2>My Recordings</h2>
+            <div id="recordingsContainer">
+                <!-- Recordings will be populated here -->
+            </div>
+        </div>
+
+        <!-- Settings Screen -->
+        <div id="settingsScreen" class="settings-screen">
+            <h2>Settings</h2>
+            
+            <div class="setting-item">
+                <div>
+                    <strong>Name</strong>
+                    <div style="color: #666; font-size: 0.9em;" id="currentName"></div>
+                </div>
+                <button class="btn-secondary" onclick="changeName()">Change</button>
+            </div>
+
+            <div class="setting-item">
+                <div>
+                    <strong>Audio Quality</strong>
+                    <div style="color: #666; font-size: 0.9em;">High Quality</div>
+                </div>
+                <select>
+                    <option>High Quality</option>
+                    <option>Medium Quality</option>
+                    <option>Low Quality</option>
+                </select>
+            </div>
+
+            <div class="setting-item">
+                <div>
+                    <strong>Auto-Transcribe</strong>
+                    <div style="color: #666; font-size: 0.9em;">Automatically transcribe recordings</div>
+                </div>
+                <input type="checkbox" checked>
+            </div>
+
+            <div class="setting-item">
+                <div>
+                    <strong>Storage Used</strong>
+                    <div style="color: #666; font-size: 0.9em;">145 MB of 1 GB</div>
+                </div>
+                <button class="btn-secondary">Manage</button>
+            </div>
+        </div>
+
+        <!-- Summary View -->
+        <div id="summaryView" style="display: none; padding: 20px;">
+            <h2>Lecture Summary</h2>
+            
+            <div class="summary-content">
+                <h3>📝 Key Points</h3>
+                <div id="summaryContent">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>Generating AI summary...</p>
+                    </div>
+                </div>
+                
+                <div class="keywords" id="keywordsContainer">
+                    <!-- Keywords will be populated here -->
+                </div>
+            </div>
+
+            <div class="player-controls">
+                <button class="control-btn" onclick="playAudio()">▶️</button>
+                <button class="control-btn" onclick="pauseAudio()">⏸️</button>
+                <button class="control-btn" onclick="exportSummary()">📤</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div id="bottomNav" class="bottom-nav">
+        <button class="nav-item active" onclick="showDashboard()">🏠 Home</button>
+        <button class="nav-item" onclick="showRecordings()">📝 Recordings</button>
+        <button class="nav-item" onclick="showSettings()">⚙️ Settings</button>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // App State
+        let appState = {
+            user: null,
+            isRecording: false,
+            isPaused: false,
+            recordingStartTime: null,
+            currentRecording: null,
+            mediaRecorder: null,
+            audioChunks: [],
+            recordings: [],
+            recordingTimer: null
+        };
+
+        // Gladia API Configuration
+        const GLADIA_API_KEY = '102b414e-8bef-4dbe-b0e5-ae9a70343c46';
+        const GLADIA_API_URL = 'https://api.gladia.io/v2/transcription/';
+
+        // Initialize App
+        function initApp() {
+            const savedUser = localStorage.getItem('studyvoice_user');
+            if (savedUser) {
+                appState.user = JSON.parse(savedUser);
+                showDashboard();
+                updateGreeting();
+            } else {
+                showWelcomeScreen();
+            }
+            
+            loadRecordings();
+            generateWaveform();
+        }
+
+        // User Registration
+        function registerUser() {
+            const nameInput = document.getElementById('userName');
+            const name = nameInput.value.trim();
+            
+            if (!name) {
+                showNotification('Please enter your name', 'error');
+                return;
+            }
+            
+            if (name.length < 2) {
+                showNotification('Name must be at least 2 characters', 'error');
+                return;
+            }
+            
+            appState.user = {
+                name: name,
+                registrationDate: new Date().toISOString(),
+                preferences: {
+                    autoTranscribe: true,
+                    audioQuality: 'high',
+                    notifications: true
+                }
+            };
+            
+            localStorage.setItem('studyvoice_user', JSON.stringify(appState.user));
+            showNotification(`Welcome to StudyVoice, ${name}!`);
+            
+            setTimeout(() => {
+                showDashboard();
+                updateGreeting();
+            }, 2000);
+        }
+
+        // Update Greeting
+        function updateGreeting() {
+            if (!appState.user) return;
+            
+            const hour = new Date().getHours();
+            let greeting;
+            
+            if (hour < 12) {
+                greeting = `Good morning, ${appState.user.name}!`;
+            } else if (hour < 17) {
+                greeting = `Good afternoon, ${appState.user.name}!`;
+            } else {
+                greeting = `Good evening, ${appState.user.name}!`;
+            }
+            
+            document.getElementById('greetingText').textContent = greeting;
+            document.getElementById('currentName').textContent = appState.user.name;
+        }
+
+        // Screen Management
+        function showWelcomeScreen() {
+            hideAllScreens();
+            document.getElementById('welcomeScreen').style.display = 'block';
+        }
+
+        function showDashboard() {
+            hideAllScreens();
+            document.getElementById('dashboard').style.display = 'block';
+            document.getElementById('bottomNav').style.display = 'flex';
+            updateNavigation('home');
+        }
+
+        function showRecordings() {
+            hideAllScreens();
+            document.getElementById('recordingsList').style.display = 'block';
+            document.getElementById('bottomNav').style.display = 'flex';
+            updateNavigation('recordings');
+            displayRecordings();
+        }
+
+        function showSettings() {
+            hideAllScreens();
+            document.getElementById('settingsScreen').style.display = 'block';
+            document.getElementById('bottomNav').style.display = 'flex';
+            updateNavigation('settings');
+        }
+
+        function hideAllScreens() {
+            const screens = ['welcomeScreen', 'dashboard', 'recordingScreen', 'recordingsList', 'settingsScreen', 'summaryView'];
+            screens.forEach(screen => {
+                document.getElementById(screen).style.display = 'none';
+            });
+            document.getElementById('bottomNav').style.display = 'none';
+        }
+
+        function updateNavigation(active) {
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            
+            if (active === 'home') navItems[0].classList.add('active');
+            else if (active === 'recordings') navItems[1].classList.add('active');
+            else if (active === 'settings') navItems[2].classList.add('active');
+        }
+
+        // Recording Functions
+        async function startRecording() {
+            try {
+                hideAllScreens();
+                document.getElementById('recordingScreen').style.display = 'block';
+                
+                const stream = await navigator.mediaDevices.getUserMedia({ 
+                    audio: {
+                        echoCancellation: true,
+                        noiseSuppression: true,
+                        autoGainControl: true
+                    } 
+                });
+                
+                appState.mediaRecorder = new MediaRecorder(stream);
+                appState.audioChunks = [];
+                appState.isRecording = true;
+                appState.recordingStartTime = Date.now();
+                
+                // Start recording timer
+                startRecordingTimer();
+                
+                appState.mediaRecorder.ondataavailable = (event) => {
+                    if (event.data.size > 0) {
+                        appState.audioChunks.push(event.data);
+                    }
+                };
+                
+                appState.mediaRecorder.onstop = () => {
+                    const audioBlob = new Blob(appState.audioChunks, { type: 'audio/wav' });
+                    saveRecording(audioBlob);
+                    stream.getTracks().forEach(track => track.stop());
+                };
+                
+                appState.mediaRecorder.start(1000); // Collect data every second
+                
+                // Update UI
+                const recordButton = document.querySelector('.record-button');
+                recordButton.classList.add('recording');
+                
+                showNotification('Recording started!');
+                animateWaveform();
+                
+            } catch (error) {
+                console.error('Error starting recording:', error);
+                showNotification('Could not access microphone. Please check permissions.', 'error');
+            }
+        }
+
+        function pauseRecording() {
+            if (appState.mediaRecorder && appState.isRecording) {
+                if (appState.isPaused) {
+                    appState.mediaRecorder.resume();
+                    appState.isPaused = false;
+                    showNotification('Recording resumed');
+                } else {
+                    appState.mediaRecorder.pause();
+                    appState.isPaused = true;
+                    showNotification('Recording paused');
+                }
+            }
+        }
+
+        function stopRecording() {
+            if (appState.mediaRecorder && appState.isRecording) {
+                appState.mediaRecorder.stop();
+                appState.isRecording = false;
+                appState.isPaused = false;
+                clearInterval(appState.recordingTimer);
+                
+                const recordButton = document.querySelector('.record-button');
+                recordButton.classList.remove('recording');
+                
+                showNotification('Recording stopped. Processing...');
+            }
+        }
+
+        function startRecordingTimer() {
+            appState.recordingTimer = setInterval(() => {
+                if (!appState.isPaused) {
+                    const elapsed = Math.floor((Date.now() - appState.recordingStartTime) / 1000);
+                    const minutes = Math.floor(elapsed / 60);
+                    const seconds = elapsed % 60;
+                    document.getElementById('recordingTimer').textContent = 
+                        `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                }
+            }, 1000);
+        }
+
+        // Save Recording
+        function saveRecording(audioBlob) {
+            const title = document.getElementById('lectureTitle').value || `Lecture ${new Date().toLocaleDateString()}`;
+            const subject = document.getElementById('lectureSubject').value || 'General';
+            
+            const recording = {
+                id: Date.now().toString(),
+                title: title,
+                subject: subject,
+                date: new Date().toISOString(),
+                duration: Math.floor((Date.now() - appState.recordingStartTime) / 1000),
+                audioBlob: audioBlob,
+                audioUrl: URL.createObjectURL(audioBlob),
+                transcript: null,
+                summary: null,
+                keywords: []
+            };
+            
+            appState.recordings.push(recording);
+            saveRecordingsToStorage();
+            
+            // Auto-transcribe if enabled
+            if (appState.user.preferences.autoTranscribe) {
+                transcribeRecording(recording);
+            }
+            
+            // Clear form
+            document.getElementById('lectureTitle').value = '';
+            document.getElementById('lectureSubject').value = '';
+            
+            showDashboard();
+            showNotification('Recording saved successfully!');
+        }
+
+        // Transcription with Gladia API
+        async function transcribeRecording(recording) {
+            try {
+                showNotification('Starting transcription...');
+                
+                // Convert blob to base64 for API
+                const base64Audio = await blobToBase64(recording.audioBlob);
+                
+                const formData = new FormData();
+                formData.append('audio', recording.audioBlob, 'recording.wav');
+                formData.append('enable_speaker_diarization', true);
+                formData.append('language', 'english');
+                
+                const response = await fetch(GLADIA_API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'X-Gladia-Key': GLADIA_API_KEY,
+                    },
+                    body: formData
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const result = await response.json();
+                
+                if (result.result && result.result.transcription) {
+                    recording.transcript = result.result.transcription.full_transcript;
+                    recording.speakers = result.result.transcription.speakers || [];
+                    
+                    // Generate summary
+                    await generateSummary(recording);
+                    
+                    saveRecordingsToStorage();
+                    showNotification('Transcription completed!');
+                } else {
+                    throw new Error('Invalid response format');
+                }
+                
+            } catch (error) {
+                console.error('Transcription error:', error);
+                showNotification('Transcription failed. Please try again later.', 'error');
+                
+                // Fallback: Create a mock transcript for demo
+                recording.transcript = "This is a demo transcript. In a real implementation, this would contain the actual transcribed content from your lecture recording.";
+                recording.summary = "Key points from the lecture would be summarized here using AI technology.";
+                recording.keywords = ["demo", "lecture", "transcription", "AI", "summary"];
+                saveRecordingsToStorage();
+            }
+        }
+
+        // Generate Summary (Mock implementation)
+        async function generateSummary(recording) {
+            if (!recording.transcript) return;
+            
+            // In a real implementation, this would use OpenAI or another AI service
+            // For demo purposes, we'll create a mock summary
+            const words = recording.transcript.split(' ');
+            
+            recording.summary = `This lecture covered important concepts and key learning points. The main topics discussed included fundamental principles and practical applications. Duration: ${Math.floor(recording.duration / 60)} minutes.`;
+            
+            // Extract mock keywords
+            recording.keywords = ['lecture', 'concepts', 'principles', 'applications', recording.subject.toLowerCase()];
+        }
+
+        // Helper Functions
+        function blobToBase64(blob) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result.split(',')[1]);
+                reader.onerror = reject;
+                reader.readAsDataURL(blob);
+            });
+        }
+
+        function saveRecordingsToStorage() {
+            // Save recordings without audio blobs to avoid storage issues
+            const recordingsToSave = appState.recordings.map(recording => ({
+                ...recording,
+                audioBlob: null // Don't save blob to localStorage
+            }));
+            localStorage.setItem('studyvoice_recordings', JSON.stringify(recordingsToSave));
+        }
+
+        function loadRecordings() {
+            const saved = localStorage.getItem('studyvoice_recordings');
+            if (saved) {
+                appState.recordings = JSON.parse(saved);
+            }
+        }
+
+        function displayRecordings() {
+            const container = document.getElementById('recordingsContainer');
+            
+            if (appState.recordings.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 40px; color: #666;">
+                        <div style="font-size: 3em; margin-bottom: 20px;">🎤</div>
+                        <h3>No recordings yet</h3>
+                        <p>Start recording your first lecture!</p>
+                        <button class="btn btn-primary" onclick="startRecording()" style="margin-top: 20px;">Start Recording</button>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = appState.recordings.map(recording => {
+                const duration = Math.floor(recording.duration / 60);
+                const date = new Date(recording.date).toLocaleDateString();
+                
+                return `
+                    <div class="recording-item" onclick="openRecording('${recording.id}')">
+                        <div class="recording-title">${recording.title}</div>
+                        <div class="recording-meta">
+                            📚 ${recording.subject} • ⏱️ ${duration}m • 📅 ${date}
+                            ${recording.transcript ? '• ✅ Transcribed' : '• ⏳ Processing'}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openRecording(recordingId) {
+            const recording = appState.recordings.find(r => r.id === recordingId);
+            if (!recording) return;
+            
+            appState.currentRecording = recording;
+            showSummaryView(recording);
+        }
+
+        function showSummaryView(recording) {
+            hideAllScreens();
+            document.getElementById('summaryView').style.display = 'block';
+            
+            const summaryContent = document.getElementById('summaryContent');
+            const keywordsContainer = document.getElementById('keywordsContainer');
+            
+            if (recording.transcript) {
+                summaryContent.innerHTML = `
+                    <div style="margin-bottom: 20px;">
+                        <h4>📄 Full Transcript</h4>
+                        <p style="background: #f8f9fa; padding: 15px; border-radius: 10px; max-height: 200px; overflow-y: auto;">
+                            ${recording.transcript}
+                        </p>
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <h4>🎯 AI Summary</h4>
+                        <p>${recording.summary || 'Summary will be generated after transcription is complete.'}</p>
+                    </div>
+                    
+                    <div>
+                        <h4>📊 Lecture Details</h4>
+                        <p><strong>Subject:</strong> ${recording.subject}</p>
+                        <p><strong>Duration:</strong> ${Math.floor(recording.duration / 60)} minutes</p>
+                        <p><strong>Date:</strong> ${new Date(recording.date).toLocaleString()}</p>
+                    </div>
+                `;
+                
+                // Display keywords
+                if (recording.keywords && recording.keywords.length > 0) {
+                    keywordsContainer.innerHTML = recording.keywords.map(keyword => 
+                        `<span class="keyword">${keyword}</span>`
+                    ).join('');
+                } else {
+                    keywordsContainer.innerHTML = '<span class="keyword">processing...</span>';
+                }
+            } else {
+                summaryContent.innerHTML = `
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>Transcribing audio with Gladia AI...</p>
+                    </div>
+                `;
+                keywordsContainer.innerHTML = '';
+            }
+        }
+
+        // Audio Playback Controls
+        let currentAudio = null;
+
+        function playAudio() {
+            if (!appState.currentRecording || !appState.currentRecording.audioUrl) {
+                showNotification('No audio available for playback', 'error');
+                return;
+            }
+            
+            if (currentAudio) {
+                currentAudio.pause();
+            }
+            
+            currentAudio = new Audio(appState.currentRecording.audioUrl);
+            currentAudio.play()
+                .then(() => showNotification('Playing audio'))
+                .catch(error => {
+                    console.error('Playback error:', error);
+                    showNotification('Could not play audio', 'error');
+                });
+        }
+
+        function pauseAudio() {
+            if (currentAudio) {
+                currentAudio.pause();
+                showNotification('Audio paused');
+            }
+        }
+
+        function exportSummary() {
+            if (!appState.currentRecording) return;
+            
+            const recording = appState.currentRecording;
+            const content = `
+StudyVoice - Lecture Summary
+
+Title: ${recording.title}
+Subject: ${recording.subject}
+Date: ${new Date(recording.date).toLocaleString()}
+Duration: ${Math.floor(recording.duration / 60)} minutes
+
+SUMMARY:
+${recording.summary || 'Summary not available yet.'}
+
+TRANSCRIPT:
+${recording.transcript || 'Transcript not available yet.'}
+
+KEYWORDS:
+${recording.keywords ? recording.keywords.join(', ') : 'Processing...'}
+
+Generated by StudyVoice - Your AI Study Companion
+            `.trim();
+            
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${recording.title.replace(/[^a-z0-9]/gi, '_')}_summary.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            showNotification('Summary exported successfully!');
+        }
+
+        // Settings Functions
+        function changeName() {
+            const newName = prompt('Enter your new name:', appState.user.name);
+            if (newName && newName.trim() && newName.trim() !== appState.user.name) {
+                appState.user.name = newName.trim();
+                localStorage.setItem('studyvoice_user', JSON.stringify(appState.user));
+                updateGreeting();
+                showNotification('Name updated successfully!');
+            }
+        }
+
+        function showHelp() {
+            alert(`StudyVoice Help
+
+🎤 Recording:
+• Tap the red record button to start
+• Speak clearly for best transcription
+• Add title and subject for organization
+
+📝 Transcription:
+• Uses Gladia AI for accurate transcription
+• Automatic speaker identification
+• AI-powered summarization
+
+📱 Features:
+• Export summaries as text files
+• Organize by subject and date
+• Audio playback with controls
+• Secure local storage
+
+💡 Tips:
+• Record in quiet environments
+• Keep phone close to speaker
+• Use descriptive titles
+• Enable auto-transcription in settings
+
+Need more help? Contact support through the app settings.`);
+        }
+
+        // Waveform Animation
+        function generateWaveform() {
+            const waveform = document.getElementById('waveform');
+            waveform.innerHTML = '';
+            
+            for (let i = 0; i < 50; i++) {
+                const bar = document.createElement('div');
+                bar.className = 'wave-bar';
+                bar.style.height = '20px';
+                waveform.appendChild(bar);
+            }
+        }
+
+        function animateWaveform() {
+            if (!appState.isRecording) return;
+            
+            const bars = document.querySelectorAll('.wave-bar');
+            bars.forEach(bar => {
+                const height = Math.random() * 60 + 10;
+                bar.style.height = height + 'px';
+                bar.style.opacity = Math.random() * 0.7 + 0.3;
+            });
+            
+            setTimeout(animateWaveform, 200);
+        }
+
+        // Notification System
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+
+        // Service Worker Registration (for PWA)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => console.log('SW registered'))
+                    .catch(error => console.log('SW registration failed'));
+            });
+        }
+
+        // Keyboard Shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey || e.metaKey) {
+                switch(e.key) {
+                    case 'r':
+                        e.preventDefault();
+                        if (!appState.isRecording) startRecording();
+                        break;
+                    case 's':
+                        e.preventDefault();
+                        if (appState.isRecording) stopRecording();
+                        break;
+                    case 'p':
+                        e.preventDefault();
+                        if (appState.isRecording) pauseRecording();
+                        break;
+                }
+            }
+        });
+
+        // Auto-save functionality
+        setInterval(() => {
+            if (appState.user) {
+                localStorage.setItem('studyvoice_user', JSON.stringify(appState.user));
+            }
+        }, 30000); // Save every 30 seconds
+
+        // Initialize app when page loads
+        document.addEventListener('DOMContentLoaded', initApp);
+
+        // Handle page visibility changes
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && appState.isRecording) {
+                showNotification('Recording continues in background');
+            }
+        });
+
+        // Responsive design helpers
+        function checkScreenSize() {
+            const container = document.querySelector('.container');
+            if (window.innerWidth <= 480) {
+                container.style.maxWidth = '100%';
+                container.style.borderRadius = '0';
+            } else {
+                container.style.maxWidth = '400px';
+                container.style.borderRadius = '20px';
+            }
+        }
+
+        window.addEventListener('resize', checkScreenSize);
+        checkScreenSize();
+
+        // Demo data for testing (remove in production)
+        function addDemoRecording() {
+            const demoRecording = {
+                id: 'demo-' + Date.now(),
+                title: 'Physics 101 - Newton\'s Laws',
+                subject: 'Physics',
+                date: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(), // Yesterday
+                duration: 3600, // 60 minutes
+                audioBlob: null,
+                audioUrl: null,
+                transcript: "Today we'll be discussing Newton's three laws of motion. The first law, also known as the law of inertia, states that an object at rest stays at rest and an object in motion stays in motion with the same speed and in the same direction unless acted upon by an unbalanced force. This is a fundamental principle in physics that helps us understand how objects behave in our everyday world.",
+                summary: "This lecture covered Newton's three laws of motion, focusing primarily on the first law (inertia). Key concepts included the relationship between force and motion, practical applications in everyday scenarios, and mathematical representations of these principles.",
+                keywords: ['Newton', 'physics', 'motion', 'inertia', 'force', 'velocity', 'acceleration']
+            };
+            
+            appState.recordings.unshift(demoRecording);
+            saveRecordingsToStorage();
+        }
+
+        // Add demo recording if no recordings exist (for testing)
+        setTimeout(() => {
+            if (appState.user && appState.recordings.length === 0) {
+                addDemoRecording();
+            }
+        }, 2000);
+    </script>
+</body>
+</html>
